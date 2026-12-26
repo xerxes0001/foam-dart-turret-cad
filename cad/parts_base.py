@@ -63,6 +63,10 @@ def base_bottom_plate():
     for (x, y) in [(72, -2), (72, 32)]:
         part = part.cut(box(x - 3, x + 3, y - 1.5, y + 1.5, P.BOTTOM_Z0 - 1, P.BOTTOM_Z1 + 1))
 
+    # Fire-enable board retention slots (left-front, clear of pan bracket/LiPo)
+    for (x, y) in P.FIRE_MODULE_SLOTS:
+        part = part.cut(box(x - 3, x + 3, y - 1.5, y + 1.5, P.BOTTOM_Z0 - 1, P.BOTTOM_Z1 + 1))
+
     # Under-servo cable well: lets the pan servo plugs (bottom ~z=7.4) pass
     # through the pan bracket and floor, then bend in the 10 mm under-floor space.
     part = part.cut(box(10.7, 30.3, -10.3, 10.3, P.BOTTOM_Z0 - 1, P.BOTTOM_Z1 + 1))

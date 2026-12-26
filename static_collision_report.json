@@ -1,7 +1,7 @@
 {
   "threshold_mm3": 2.0,
-  "shape_count": 29,
-  "bbox_overlap_pairs_checked": 40,
+  "shape_count": 31,
+  "bbox_overlap_pairs_checked": 46,
   "flagged_count": 0,
   "error_count": 0,
   "passed": true,

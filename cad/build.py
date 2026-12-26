@@ -159,6 +159,8 @@ def main():
         "REF_fuse_holder_envelope": R.ref_fuse_holder(),
         "REF_estop_XB5AS8442": R.ref_estop(),
         "REF_rocker_switch": R.ref_rocker(),
+        "REF_trigger_servo_MG90S": R.ref_trigger_servo(),
+        "REF_fire_enable_module_envelope": R.ref_fire_module(),
     }
 
     # assembly STEP
@@ -198,14 +200,15 @@ def main():
     # static envelope at tilt = 0
     bbs0 = [bbox_of(w) for w in all_shapes]
     bb0 = union_bbox(bbs0)
-    # tilt sweep: moving group
+    # tilt sweep: moving group (everything bolted to the tilting cradle)
     moving_names = ["cradle_frame", "camera_platform"]
-    moving_static = [printed[n] for n in moving_names] + [
-        refs["REF_blaster_nightingale1_envelope"], refs["REF_webcam_1080p_envelope"],
-        refs["REF_tilt_horn_25T"]]
+    moving_refs = ["REF_blaster_nightingale1_envelope", "REF_webcam_1080p_envelope",
+                   "REF_tilt_horn_25T", "REF_trigger_servo_MG90S"]
+    moving_labels = moving_names + ["REF_blaster", "REF_webcam", "REF_tilt_horn",
+                                    "REF_trigger_servo"]
+    moving_static = [printed[n] for n in moving_names] + [refs[k] for k in moving_refs]
     static_parts = list(feet) + [printed[k] for k in builders if k not in moving_names and k != "foot"] + [
-        refs[k] for k in refs if k != "REF_blaster_nightingale1_envelope"
-        and k != "REF_webcam_1080p_envelope" and k != "REF_tilt_horn_25T"]
+        refs[k] for k in refs if k not in moving_refs]
     sweep_bbs = list(bbs0)
     angle_reports = {}
     for ang in (-P.BLADE_TILT_LIMIT_DEG, 0.0, P.BLADE_TILT_LIMIT_DEG):
@@ -219,8 +222,7 @@ def main():
                 ov = overlap_volume(mw, sw)
                 if ov > 2.0:
                     overlaps.append({
-                        "moving": moving_names[i] if i < len(moving_names) else
-                        ["REF_blaster", "REF_webcam", "REF_tilt_horn"][i - len(moving_names)],
+                        "moving": moving_labels[i],
                         "static_idx": j,
                         "overlap_mm3": round(ov, 2),
                     })
@@ -285,6 +287,14 @@ def main():
     checks["camera_bottom_to_blaster_top_mm"] = round(P.SHELF_Z1 - P.BLASTER_Z1, 2)
     checks["tilt_limit_deg"] = P.BLADE_TILT_LIMIT_DEG
     checks["pan_soft_limit_deg"] = P.PAN_SOFT_LIMIT_DEG
+    checks["trigger_servo_shelf_to_tilt_servo_clearance_mm"] = round(
+        abs(P.TRIG_SHELF_Y1 - (-P.SERVO_W / 2)), 2)
+    checks["trigger_servo_shelf_to_yoke_cheek_clearance_mm"] = round(
+        abs(P.TRIG_SHELF_Y1 - (-34.0)), 2)
+    checks["trigger_servo_axis_z_mm"] = round(P.TRIG_SERVO_SHAFT_TIP_Z, 2)
+    checks["trigger_servo_x_max_mm"] = round(P.TRIG_SHELF_X1, 2)
+    checks["trigger_servo_to_blaster_x_gap_mm"] = round(
+        P.TRIG_SERVO_CENTER_XY[0] - P.TRIG_SERVO_BODY[0] / 2 - P.BLASTER_X1, 2)
     report["checks"] = checks
     report["build_seconds"] = round(time.time() - t0, 1)
 

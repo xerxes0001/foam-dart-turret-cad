@@ -57,7 +57,7 @@ def cradle_frame():
     part = part.union(box(P.CRADLE_RIGHT_X0, P.CRADLE_RIGHT_X1,
                           P.CRADLE_Y0, P.CRADLE_Y1, P.CRADLE_FLOOR_Z0, P.SIDE_WALL_TOP_Z))
 
-    # compact tapered pivot supports (no overhang; open sides for hand/trigger access).
+    # compact tapered pivot supports (no overhang; open sides for trigger/Bowden access and tilt M2 driver relief).
     # They rise from the side-wall top, not from the floor, and stop at z=196 so
     # the far servo M2 pair (z=202) is reachable from the inboard side.
     def _arm_polygon(x0, x1):
@@ -136,6 +136,27 @@ def cradle_frame():
         for x0, x1 in ((P.CRADLE_LEFT_X0 - 1, P.CRADLE_LEFT_X1 + 1),
                        (P.CRADLE_RIGHT_X0 - 1, P.CRADLE_RIGHT_X1 + 1)):
             part = part.cut(cyl_x(-70.0, z, 2.0, x0, x1))
+
+    # auto-fire trigger servo bracket: right-side riser + shelf in the clear
+    # aft window between the rear mast and the swept yoke cheek, outboard of
+    # the blaster.  The MG90S sits in the shelf cutout, ears on top of the
+    # shelf (long axis along X), shaft up.  The shelf/web stay aft of y=-42.5
+    # so the tilting cradle clear the static right yoke cheek (y=-34) at +/-10 deg.
+    part = part.union(box(P.TRIG_WEB_X0, P.TRIG_WEB_X1,
+                          P.TRIG_WEB_Y0, P.TRIG_WEB_Y1,
+                          P.TRIG_WEB_Z0, P.TRIG_SHELF_Z0 + 0.2))
+    part = part.union(box(P.TRIG_SHELF_X0, P.TRIG_SHELF_X1,
+                          P.TRIG_SHELF_Y0, P.TRIG_SHELF_Y1,
+                          P.TRIG_SHELF_Z0, P.TRIG_SHELF_Z1))
+    scx, scy = P.TRIG_SERVO_CENTER_XY
+    cut_x, cut_y = P.TRIG_SERVO_CUTOUT_XY
+    part = part.cut(box(scx - cut_x / 2, scx + cut_x / 2,
+                        scy - cut_y / 2, scy + cut_y / 2,
+                        P.TRIG_SHELF_Z0 - 1, P.TRIG_SHELF_Z1 + 1))
+    # two M2 mounting holes for the servo ears (screws from below + M2 nuts)
+    for dx in (-P.TRIG_SERVO_EAR_HOLE_PITCH / 2, P.TRIG_SERVO_EAR_HOLE_PITCH / 2):
+        part = part.cut(cyl(scx + dx, scy, P.TRIG_SERVO_EAR_HOLE_D / 2,
+                            P.TRIG_SHELF_Z0 - 1, P.TRIG_SHELF_Z1 + 1))
     return part
 
 

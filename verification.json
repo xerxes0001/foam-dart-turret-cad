@@ -31,7 +31,7 @@
       "mesh_volume_mm3": 3747.2
     },
     "base_bottom_plate": {
-      "volume_mm3": 167599.9,
+      "volume_mm3": 167455.9,
       "bbox_world": [
         -100.0,
         100.0,
@@ -57,8 +57,8 @@
       "fits_220x220x250_bed": true,
       "mesh_watertight": true,
       "mesh_winding_consistent": true,
-      "mesh_faces": 7848,
-      "mesh_volume_mm3": 167589.2
+      "mesh_faces": 7888,
+      "mesh_volume_mm3": 167445.2
     },
     "base_shell": {
       "volume_mm3": 115045.2,
@@ -241,10 +241,10 @@
       "mesh_volume_mm3": 230.3
     },
     "cradle_frame": {
-      "volume_mm3": 155775.6,
+      "volume_mm3": 158292.6,
       "bbox_world": [
         -30.4,
-        30.4,
+        57.0,
         -88.0,
         100.0,
         86.5,
@@ -252,23 +252,23 @@
       ],
       "valid": true,
       "print_bbox": [
-        -30.4,
-        30.4,
+        -43.7,
+        43.7,
         -94.0,
         94.0,
         -0.0,
         175.0
       ],
       "print_dims_xyz": [
-        60.8,
+        87.4,
         188.0,
         175.0
       ],
       "fits_220x220x250_bed": true,
       "mesh_watertight": true,
       "mesh_winding_consistent": true,
-      "mesh_faces": 6408,
-      "mesh_volume_mm3": 155777.8
+      "mesh_faces": 6986,
+      "mesh_volume_mm3": 158294.9
     },
     "camera_platform": {
       "volume_mm3": 39410.5,
@@ -320,7 +320,9 @@
       "REF_lipo_alarm_envelope",
       "REF_fuse_holder_envelope",
       "REF_estop_XB5AS8442",
-      "REF_rocker_switch"
+      "REF_rocker_switch",
+      "REF_trigger_servo_MG90S",
+      "REF_fire_enable_module_envelope"
     ],
     "static_bbox": [
       -100.06,
@@ -402,7 +404,7 @@
       }
     },
     "assembly_step": "step/orcas_foam_turret_assembly.step",
-    "assembly_step_bytes": 2189203
+    "assembly_step_bytes": 2381310
   },
   "checks": {
     "hard_envelope_static_300x250x250": true,
@@ -424,7 +426,12 @@
     "shelf_bottom_to_blaster_top_mm": 6.0,
     "camera_bottom_to_blaster_top_mm": 10.0,
     "tilt_limit_deg": 10.0,
-    "pan_soft_limit_deg": 120.0
+    "pan_soft_limit_deg": 120.0,
+    "trigger_servo_shelf_to_tilt_servo_clearance_mm": 30.13,
+    "trigger_servo_shelf_to_yoke_cheek_clearance_mm": 8.5,
+    "trigger_servo_axis_z_mm": 174.0,
+    "trigger_servo_x_max_mm": 57.0,
+    "trigger_servo_to_blaster_x_gap_mm": 8.1
   },
-  "build_seconds": 19.0
+  "build_seconds": 31.1
 }

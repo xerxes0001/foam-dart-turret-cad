@@ -139,6 +139,30 @@ def ref_estop():
     return body.union(head)
 
 
+def ref_trigger_servo():
+    """MG90S-class trigger servo envelope at the cradle bracket + horn."""
+    cx, cy = P.TRIG_SERVO_CENTER_XY
+    bx, by, bz = P.TRIG_SERVO_BODY
+    z0, z1 = P.TRIG_SERVO_BOTTOM_Z, P.TRIG_SERVO_CASE_TOP_Z
+    body = box(cx - bx / 2, cx + bx / 2, cy - by / 2, cy + by / 2, z0, z1)
+    ex, ey, et = P.TRIG_SERVO_EARS
+    ears = box(cx - ex / 2, cx + ex / 2, cy - ey / 2, cy + ey / 2,
+               P.TRIG_SHELF_Z1, P.TRIG_SHELF_Z1 + et)
+    shaft = cyl(cx, cy, 2.6, z1, P.TRIG_SERVO_SHAFT_TIP_Z)
+    hub = cyl(cx, cy, 4.6, z1, z1 + 3.4)
+    arm = box(cx - 2.6, cx + 2.6, cy, cy + P.TRIG_SERVO_HORN_LEN,
+              z1 + 0.4, z1 + 3.0)
+    return body.union(ears).union(shaft).union(hub).union(arm)
+
+
+def ref_fire_module():
+    """Fire-enable opto-isolated MOSFET/relay board envelope in base bay."""
+    sx, sy, sz = P.FIRE_MODULE_ENV
+    cx, cy = P.FIRE_MODULE_CENTER
+    return box(cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2,
+               P.BOTTOM_Z1, P.BOTTOM_Z1 + sz)
+
+
 def ref_rocker():
     x, z = P.SWITCH_X, P.SWITCH_Z
     y_panel_inner = -P.BASE_W / 2 + P.WALL_T - 1.5  # panel pocket inner face -97.5

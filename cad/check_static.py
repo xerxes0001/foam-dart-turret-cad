@@ -48,6 +48,8 @@ def build_shapes():
         "REF_fuse_holder": R.ref_fuse_holder(),
         "REF_estop": R.ref_estop(),
         "REF_rocker": R.ref_rocker(),
+        "REF_trigger_servo": R.ref_trigger_servo(),
+        "REF_fire_enable_module": R.ref_fire_module(),
     }
     for i, (sx, sy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)], 1):
         shapes[f"PRINT_foot{i}"] = B.foot().translate((sx * P.FOOT_XY, sy * P.FOOT_XY, 0))

@@ -1,5 +1,7 @@
 # Independent Geometry Audit — ORCAS Foam-Dart Turret CAD
 
+> **Historical scope note (added for the auto-fire upgrade):** This independent geometry audit covers the **pre-auto-fire manual-firing CAD package** (commit `3f7cdc5`). Its findings and shape counts are retained as a historical record but do **not** cover the auto-fire trigger bracket, MG90S envelope, fire-enable module, firmware or software; see `verification_autofire.md` and `docs/AUTOFIRE.md` for the current scope and open gates.
+
 **Auditor role:** independent verifier (different model from implementer), evidence-driven.
 **Scope audited:** `cad/params.py`, `cad/parts_base.py`, `cad/parts_motion.py`, `cad/parts_ref.py`,
 `cad/build.py`, `cad/check_static.py`, `cad/util.py`; generated `stl/`, `step/`,

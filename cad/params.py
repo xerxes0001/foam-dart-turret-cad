@@ -197,6 +197,44 @@ ESP32_CENTER = (55.0, -52.0)
 ALARM_ENV = (40.0, 26.0, 11.0)
 ALARM_CENTER = (72.0, 15.0)
 
+# ---------------- automatic fire subsystem (auto-fire upgrade) ----------------
+# Trigger actuator: MG90S-class metal-gear micro servo mounted on the right
+# side of the tilting cradle, output shaft vertical (+Z), pulling the blaster
+# trigger through a short Bowden cable.  The bracket is integrated into
+# cradle_frame (no extra printed part).  Datasheet envelope: case 22.8 x 12.4 x
+# 28.4 mm, ears 32.1 mm long at 18.5 mm above the base, shaft tip 32.5 mm.
+# Servo long axis is along X (ears span X) so the body fits the 17.5 mm aft
+# window between the rear mast/cheek sweep and stays clear of the yoke cheek.
+TRIG_SERVO_CENTER_XY = (39.5, -51.25)       # output-axis X, Y (modeled on-axis)
+TRIG_SERVO_BODY = (22.8, 12.4, 28.5)        # X length, Y width, Z height along shaft
+TRIG_SERVO_EARS = (32.1, 12.4, 2.5)         # X over ears, Y width, thickness
+TRIG_SERVO_EAR_UNDER_FROM_BOTTOM = 18.5     # ear underside above case bottom
+TRIG_SERVO_SHAFT_ABOVE_BOTTOM = 32.5        # spline tip above case bottom
+TRIG_SERVO_CASE_TOP_ABOVE_BOTTOM = 28.5
+TRIG_SERVO_HORN_LEN = 15.0                  # modeled horn arm radius (for cable)
+TRIG_SERVO_HORN_SWEEP_R = 20.0              # conservative horn sweep radius
+TRIG_SHELF_Z0, TRIG_SHELF_Z1 = 157.0, 160.0
+TRIG_SERVO_BOTTOM_Z = TRIG_SHELF_Z1 - TRIG_SERVO_EAR_UNDER_FROM_BOTTOM
+TRIG_SERVO_CASE_TOP_Z = TRIG_SERVO_BOTTOM_Z + TRIG_SERVO_CASE_TOP_ABOVE_BOTTOM
+TRIG_SERVO_SHAFT_TIP_Z = TRIG_SERVO_BOTTOM_Z + TRIG_SERVO_SHAFT_ABOVE_BOTTOM
+TRIG_SERVO_CUTOUT_XY = (TRIG_SERVO_BODY[0] + 0.4, TRIG_SERVO_BODY[1] + 0.4)
+TRIG_SERVO_EAR_HOLE_PITCH = 27.5
+TRIG_SERVO_EAR_HOLE_D = 2.4
+TRIG_SHELF_X0, TRIG_SHELF_X1 = 20.4, 57.0
+TRIG_SHELF_Y0, TRIG_SHELF_Y1 = -60.0, -42.5
+TRIG_WEB_X0, TRIG_WEB_X1 = 23.4, 26.9       # overlaps right side wall by 0.5 mm
+TRIG_WEB_Y0, TRIG_WEB_Y1 = -60.0, -44.0      # clears tilted sweep of yoke cheek
+TRIG_WEB_Z0 = SIDE_WALL_TOP_Z - 1.0         # overlaps wall top by 1.0 mm
+TRIG_BOWDEN_CABLE = "2 mm push/pull Bowden cable, clevis at servo horn, adjustable stop at trigger guard"
+
+# Fire-enable board (opto-isolated MOSFET/relay module) in the base bay,
+# left of the E-stop body. Its load contact switches blaster drive power;
+# ESP32 GPIO26 controls it, while the MG90S trigger servo runs from a separate
+# fused 5 V BEC so firmware can actively drive trigger release in SAFE/FAULT.
+FIRE_MODULE_ENV = (36.0, 22.0, 12.0)        # X, Y, Z
+FIRE_MODULE_CENTER = (-75.5, -50.0)         # x=-93.5..-57.5, y=-61..-39
+FIRE_MODULE_SLOTS = [(-85.0, -65.0), (-66.0, -65.0)]  # zip-tie slots in base floor
+
 ESTOP_BODY_D, ESTOP_BODY_DEPTH = 30.0, 82.0
 ESTOP_HEAD_D, ESTOP_HEAD_PROTRUDE = 40.0, 12.0
 ROCKER_BODY = (22.0, 14.0, 20.0)                   # approx behind-panel depth 20

@@ -1,5 +1,7 @@
 # Camera-Guided Foam Turret — Component Reference Dimensions
 
+> **Historical scope note (added for the auto-fire upgrade):** This research file documents the **pre-auto-fire manual-firing** component basis; statements about manual firing/no trigger actuator below are superseded by the auto-fire upgrade (`docs/AUTOFIRE.md`, `docs/DESIGN.md`, `docs/BOM.md`, `verification_autofire.md`). Component dimensions remain reference background subject to caliper verification.
+
 > **FINAL CAD BASIS (2026-12-26; supersedes earlier placeholder choices in this research note).**
 > The implemented design is documented in root `README.md`, `docs/DESIGN.md`, `docs/BOM.md`, `docs/PRINTING.md`, `docs/ASSEMBLY.md`, `docs/SAFETY.md` and the editable CadQuery source in `cad/`.
 >
@@ -17,7 +19,7 @@
 > - **Item 15 switch:** Bulgin 8600-series DPST rocker, 19.4 × 22 mm cutout, panel recessed to 2.5 mm; verify DC rating of the exact switch.
 > - **Item 16 E-stop:** Schneider Harmony XB5AS8442 class, Ø40 mm head, Ø22.5 mm cutout, 82 mm behind panel, 1 NC; CAD reserves the 82 mm depth. **Do not switch motor/servo stall current directly with this contact** unless the purchased contact block is rated for the DC load — use a contactor/relay or rated DC contact block (see `docs/SAFETY.md`).
 > - **Item 24 camera mount:** platform has Ø6.6 mm through hole + Ø12.4 × 1.6 mm underside recess at camera centre for a 1/4"-20 screw; verify camera thread/clip and screw protrusion (4.5 mm target for ISO 1222). No separate printed clamp is included yet; check actual camera.
-> - **Item 19 blaster:** final reference is **Worker Nightingale 1.0 envelope 220 (Y) × 165 (Z) × 40 (X) mm**, centered on tilt axis Z=180 mm; manual trigger access only. Measure the purchased blaster including magazine/rails before final printing.
+> - **Item 19 blaster:** final reference is **Worker Nightingale 1.0 envelope 220 (Y) × 165 (Z) × 40 (X) mm**, centered on tilt axis Z=180 mm. The pre-auto-fire baseline assumed manual trigger access only; the auto-fire upgrade adds an MG90S + 2 mm Bowden trigger actuator (see `docs/AUTOFIRE.md`). Measure the purchased blaster including trigger/guard, magazine/rails before final printing.
 
 **Project:** orcas-foam-turret-cad  
 **Worker:** r3 (CAD research)  

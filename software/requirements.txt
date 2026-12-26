@@ -1,0 +1,5 @@
+# Host vision/PID/fire-gate runtime (Python 3.9+)
+# Standard-library-only protocol and state-machine tests need none of these.
+opencv-python>=4.8
+numpy>=1.24
+pyserial>=3.5

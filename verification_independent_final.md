@@ -1,5 +1,7 @@
 # Final Independent Re-Audit — ORCAS Foam-Dart Turret CAD (post-repair)
 
+> **Historical scope note (added for the auto-fire upgrade):** This independent audit covers the **pre-auto-fire manual-firing CAD package** (commit `3f7cdc5`: 29 shapes / 40 static pairs, no trigger actuator or firing control). Its geometry verdict is retained as a historical record but does **not** verify the integrated trigger-servo bracket, MG90S envelope, fire-enable module, firmware or host software added by the auto-fire upgrade. For the auto-fire self-check and open gates, see `verification_autofire.md` and `docs/AUTOFIRE.md`.
+
 **Role/method:** independent verifier (different model from implementer). No project files
 modified: reruns/probes ran in `/tmp/opencode/final/copy` + scratch scripts; original
 SHA-256 set re-verified unchanged at the end. Docs/JSON treated as claims, not evidence.
