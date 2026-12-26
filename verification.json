@@ -1,0 +1,430 @@
+{
+  "parts": {
+    "foot": {
+      "volume_mm3": 3753.4,
+      "bbox_world": [
+        -11.0,
+        11.0,
+        -11.0,
+        11.0,
+        0.0,
+        10.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -11.02,
+        11.03,
+        -11.03,
+        11.03,
+        -0.01,
+        10.03
+      ],
+      "print_dims_xyz": [
+        22.05,
+        22.06,
+        10.05
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 374,
+      "mesh_volume_mm3": 3747.2
+    },
+    "base_bottom_plate": {
+      "volume_mm3": 167599.9,
+      "bbox_world": [
+        -100.0,
+        100.0,
+        -100.0,
+        100.0,
+        10.0,
+        28.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -100.03,
+        100.03,
+        -100.03,
+        100.03,
+        -0.03,
+        18.0
+      ],
+      "print_dims_xyz": [
+        200.06,
+        200.06,
+        18.03
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 7848,
+      "mesh_volume_mm3": 167589.2
+    },
+    "base_shell": {
+      "volume_mm3": 115045.2,
+      "bbox_world": [
+        -100.0,
+        100.0,
+        -100.0,
+        100.0,
+        14.0,
+        52.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -100.03,
+        100.03,
+        -100.03,
+        100.03,
+        -0.03,
+        38.03
+      ],
+      "print_dims_xyz": [
+        200.06,
+        200.06,
+        38.06
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 3932,
+      "mesh_volume_mm3": 114978.3
+    },
+    "top_deck": {
+      "volume_mm3": 145192.6,
+      "bbox_world": [
+        -100.0,
+        100.0,
+        -100.0,
+        100.0,
+        52.0,
+        56.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -100.03,
+        100.03,
+        -100.03,
+        100.03,
+        -0.03,
+        4.03
+      ],
+      "print_dims_xyz": [
+        200.06,
+        200.06,
+        4.07
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 3484,
+      "mesh_volume_mm3": 145198.6
+    },
+    "pan_servo_bracket": {
+      "volume_mm3": 7297.7,
+      "bbox_world": [
+        -14.0,
+        39.0,
+        -24.0,
+        24.0,
+        14.0,
+        18.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -26.5,
+        26.5,
+        -24.0,
+        24.0,
+        -0.0,
+        4.0
+      ],
+      "print_dims_xyz": [
+        53.01,
+        48.01,
+        4.01
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 2352,
+      "mesh_volume_mm3": 7297.8
+    },
+    "turntable": {
+      "volume_mm3": 157652.0,
+      "bbox_world": [
+        -88.0,
+        88.0,
+        -88.0,
+        88.0,
+        52.6,
+        70.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -88.0,
+        88.11,
+        -88.08,
+        88.08,
+        -0.11,
+        17.43
+      ],
+      "print_dims_xyz": [
+        176.11,
+        176.16,
+        17.54
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 4064,
+      "mesh_volume_mm3": 157384.8
+    },
+    "yoke": {
+      "volume_mm3": 180843.2,
+      "bbox_world": [
+        -38.0,
+        31.4,
+        -52.0,
+        52.0,
+        70.0,
+        226.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -34.71,
+        34.71,
+        -52.0,
+        52.0,
+        -0.0,
+        156.0
+      ],
+      "print_dims_xyz": [
+        69.42,
+        104.0,
+        156.0
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 3864,
+      "mesh_volume_mm3": 180851.9
+    },
+    "pivot_spacer": {
+      "volume_mm3": 230.7,
+      "bbox_world": [
+        -30.0,
+        -26.0,
+        -6.0,
+        6.0,
+        167.0,
+        179.0
+      ],
+      "valid": true,
+      "print_bbox": [
+        -6.0,
+        6.01,
+        -6.01,
+        6.01,
+        -0.01,
+        4.01
+      ],
+      "print_dims_xyz": [
+        12.01,
+        12.01,
+        4.01
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 504,
+      "mesh_volume_mm3": 230.3
+    },
+    "cradle_frame": {
+      "volume_mm3": 155775.6,
+      "bbox_world": [
+        -30.4,
+        30.4,
+        -88.0,
+        100.0,
+        86.5,
+        261.5
+      ],
+      "valid": true,
+      "print_bbox": [
+        -30.4,
+        30.4,
+        -94.0,
+        94.0,
+        -0.0,
+        175.0
+      ],
+      "print_dims_xyz": [
+        60.8,
+        188.0,
+        175.0
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 6408,
+      "mesh_volume_mm3": 155777.8
+    },
+    "camera_platform": {
+      "volume_mm3": 39410.5,
+      "bbox_world": [
+        -50.0,
+        50.0,
+        -82.0,
+        18.0,
+        261.5,
+        265.5
+      ],
+      "valid": true,
+      "print_bbox": [
+        -50.0,
+        50.0,
+        -50.0,
+        50.0,
+        -0.01,
+        4.0
+      ],
+      "print_dims_xyz": [
+        100.0,
+        100.0,
+        4.01
+      ],
+      "fits_220x220x250_bed": true,
+      "mesh_watertight": true,
+      "mesh_winding_consistent": true,
+      "mesh_faces": 2552,
+      "mesh_volume_mm3": 39411.5
+    }
+  },
+  "assembly": {
+    "parts_count_printed_instances": 13,
+    "unique_printed_parts": 10,
+    "reference_envelopes": [
+      "REF_blaster_nightingale1_envelope",
+      "REF_webcam_1080p_envelope",
+      "REF_pan_servo_STS3215",
+      "REF_pan_horn_25T",
+      "REF_tilt_servo_STS3215",
+      "REF_tilt_horn_25T",
+      "REF_lazy_susan_4inch",
+      "REF_bearing_608ZZ",
+      "REF_m8_pivot_bolt_nut",
+      "REF_3S_lipo_2200",
+      "REF_bus_adapter_ENVELOPE",
+      "REF_esp32_devkit_envelope",
+      "REF_lipo_alarm_envelope",
+      "REF_fuse_holder_envelope",
+      "REF_estop_XB5AS8442",
+      "REF_rocker_switch"
+    ],
+    "static_bbox": [
+      -100.06,
+      100.06,
+      -112.06,
+      110.0,
+      -0.03,
+      294.5
+    ],
+    "static_xyz": [
+      200.12,
+      222.06,
+      294.53
+    ],
+    "tilt_sweep_bbox": [
+      -100.06,
+      100.06,
+      -122.65,
+      122.65,
+      -0.03,
+      295.61
+    ],
+    "tilt_sweep_xyz": [
+      200.12,
+      245.31,
+      295.64
+    ],
+    "tilt_angles": {
+      "-10.0": {
+        "env_bbox": [
+          -100.06,
+          100.06,
+          -122.65,
+          122.65,
+          -0.03,
+          295.61
+        ],
+        "env_xyz": [
+          200.12,
+          245.31,
+          295.64
+        ],
+        "moving_vs_static_overlaps": [],
+        "max_overlap_mm3": 0.0
+      },
+      "0.0": {
+        "env_bbox": [
+          -100.06,
+          100.06,
+          -112.06,
+          110.0,
+          -0.03,
+          294.5
+        ],
+        "env_xyz": [
+          200.12,
+          222.06,
+          294.53
+        ],
+        "moving_vs_static_overlaps": [],
+        "max_overlap_mm3": 0.0
+      },
+      "10.0": {
+        "env_bbox": [
+          -100.06,
+          100.06,
+          -122.65,
+          122.65,
+          -0.03,
+          293.87
+        ],
+        "env_xyz": [
+          200.12,
+          245.31,
+          293.9
+        ],
+        "moving_vs_static_overlaps": [],
+        "max_overlap_mm3": 0.0
+      }
+    },
+    "assembly_step": "step/orcas_foam_turret_assembly.step",
+    "assembly_step_bytes": 2189203
+  },
+  "checks": {
+    "hard_envelope_static_300x250x250": true,
+    "hard_envelope_tilt_sweep_300x250x250": true,
+    "all_parts_valid_brep": true,
+    "all_stls_watertight": true,
+    "all_parts_fit_bed": true,
+    "no_moving_static_overlap_gt_2mm3": true,
+    "blaster_tray_side_clearance_mm": 0.4,
+    "tilt_horn_to_cheek_hole_radial_clearance_mm": 0.53,
+    "tilt_boss_to_cheek_hole_radial_clearance_mm": 0.5,
+    "pan_horn_to_bearing_id_radial_clearance_mm": 18.38,
+    "turntable_hub_to_bearing_id_radial_clearance_mm": 6.35,
+    "turntable_horn_thread_engagement_mm_M3x6": 2.0,
+    "pan_servo_body_top_to_deck_bottom_mm": 3.7,
+    "pan_plug_bottom_to_table_mm": 7.4,
+    "under_floor_cable_gap_mm": 10.0,
+    "camera_top_at_level_mm": 294.5,
+    "shelf_bottom_to_blaster_top_mm": 6.0,
+    "camera_bottom_to_blaster_top_mm": 10.0,
+    "tilt_limit_deg": 10.0,
+    "pan_soft_limit_deg": 120.0
+  },
+  "build_seconds": 19.0
+}
